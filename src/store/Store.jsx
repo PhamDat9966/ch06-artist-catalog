@@ -37,7 +37,7 @@ const defaultState = {
     strSearch: "",
     searchField: "name",   // thêm mới: để store tự chủ, không cần truyền qua tham số hàm
 
-    /* Phân trang */
+    /* Phân trang tại trang Home */
     page: 1,
     limit: 4,
 
@@ -155,20 +155,23 @@ const Store = create((set, get) => ({
         const { albumsPage, albumsLimit, limit, page } = get();
         set({ albumsLoading: true, albumsError: null });
 
-        set({limit:albumsLimit});
-        set({page:albumsPage})
+        // set({limit:albumsLimit});
+        // set({page:albumsPage})
 
         try {
             const res = await axios.get(configs.BASE_URL + `artists/${id}/albums`, {
                 params: {
-                    limit:  limit,
-                    offset: (page - 1) * limit,
+                    limit:  albumsLimit,
+                    offset: (albumsPage - 1) * albumsLimit,
                 },
             });
             const json = res.data;
+            // console.log("albums data abc:",json);
+            // console.log("status_count abc:",json.status_count[0]['count']);
             set({
-                albumsArtist: json.data ?? [],
-                albumsTotal:  json.meta?.total ?? 0,
+                albumsArtist: json.albums ?? [],
+                albumsTotal:  json.status_count[0]['count'] ?? 0,
+                // albumsTotal:  json.status_count[0]['count'] ?? 0,
             });
         } catch (err) {
             set({ albumsError: err.response ? `${err.response.status}` : err.message });

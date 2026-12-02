@@ -1,11 +1,16 @@
 import { useState } from 'react'
+import { BASE_ALBUM_THUMB_URL } from '../../constands/Config';
 
 function ArtistAlbumList(props) {
+
+    // console.log("props albums:",props);
 
     let albumID     = props.album.id; 
     let albumURL    = "/album/" + albumID;
     let albumName   = props.album.name;
-    let albumThumb  = props.album.thumb;
+    let albumThumb  = BASE_ALBUM_THUMB_URL + props.album.thumb;
+
+    // console.log("albumThumb",albumThumb);
 
     return (
         <>

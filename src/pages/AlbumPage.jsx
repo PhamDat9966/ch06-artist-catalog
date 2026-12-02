@@ -26,7 +26,7 @@ function AlbumPage() {
         album = albumStore;
     }
 
-    console.log("album:",album);
+    // console.log("album:",album);
 
     let albumThumb = '';
     albumThumb     = (album.thumb) ? album.thumb : '';

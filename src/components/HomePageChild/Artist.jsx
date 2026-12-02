@@ -1,10 +1,11 @@
 import { useState } from 'react'
+import { BASE_ARTIST_THUMB_URL } from '../../constands/Config';
 
 function Artist(props) {
     // console.log("propsArtist:",props);
     let ArtistID    = props.artist.id; 
     let ArtistName  = props.artist.name; 
-    let thumbArtist = 'http://artist-catalog.test/images/artist/' + props.artist.thumb;
+    let thumbArtist = BASE_ARTIST_THUMB_URL + props.artist.thumb;
     let thumbAlt    = props.artist.name;    
     
     let ArtistUrl   = "artist/" + ArtistID;

@@ -6,15 +6,23 @@ import Store from '../store/Store'
 import NotfoundPage from './NotfoundPage';
 
 import Pagination from '../components/elements/Pagination';
+import PaginationAlbum from '../components/elements/PaginationAlbum';
 
 function ArtistPage() {
 
     const { artistId } = useParams();           // "1" khi vào /artist/1
 
+    // Thông tin nghệ sĩ:
     const artistStore           = Store((s) => s.artist);
     const artistLoading         = Store((s) => s.artistLoading);
     const artistError           = Store((s) => s.artistError);
     const loadingComplete       = Store((s) => s.loadingComplete);
+
+    // Thông tin các albums của nghệ sĩ đó:
+    const albumsArtist          = Store((s) => s.albumsArtist);
+    const albumsLoading         = Store((s) => s.albumsLoading);
+    const albumsError           = Store((s) => s.albumsError);
+    const albumsPage            = Store((s) => s.albumsPage);
 
     /* Các phương thức lấy dữ liệu */
     const AxiosArtist           = Store((s) => s.AxiosArtist);
@@ -27,9 +35,10 @@ function ArtistPage() {
 
     useEffect(() => {
         AxiosArtistAlbums(artistId);
-    }, [artistId, AxiosArtistAlbums]);                // đổi id thì tải lại   
+    }, [artistId, AxiosArtistAlbums,albumsPage]);                // đổi id thì tải lại   
 
-    // console.log("artistError:",artistError);
+    // console.log("albumsArtist:",albumsArtist);
+
     if(artistError !== null){
 
         if(artistError === "404"){
@@ -67,7 +76,9 @@ function ArtistPage() {
 
     let ArtistAlbumList = null;
     let Albums          = [];
-    Albums              = (artist.albums) ? artist.albums : [];   
+    Albums              = (albumsArtist) ? albumsArtist : [];   
+
+    // console.log("albums:",Albums);
 
     if(Albums.length > 0){
         ArtistAlbumList = Albums.map((album, index) => (
@@ -108,7 +119,7 @@ function ArtistPage() {
                                 {ArtistAlbumList}
                             </div>
                             <div className="panel-body">
-                                <Pagination />
+                                <PaginationAlbum />
                             </div>   
                         </div>
                     </div>
