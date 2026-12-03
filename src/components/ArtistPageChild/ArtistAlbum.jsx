@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { BASE_ALBUM_THUMB_URL } from '../../constands/Config';
+import { BASE_BACKED_ALBUM_THUMB_URL } from '../../constands/Config';
+import { Link } from "react-router-dom";
 
 function ArtistAlbumList(props) {
 
@@ -8,7 +9,7 @@ function ArtistAlbumList(props) {
     let albumID     = props.album.id; 
     let albumURL    = "/album/" + albumID;
     let albumName   = props.album.name;
-    let albumThumb  = BASE_ALBUM_THUMB_URL + props.album.thumb;
+    let albumThumb  = BASE_BACKED_ALBUM_THUMB_URL + props.album.thumb;
 
     // console.log("albumThumb",albumThumb);
 
@@ -23,9 +24,9 @@ function ArtistAlbumList(props) {
                     />
                     <div className="caption">
                     <h5>
-                        <a href={albumURL}>
+                        <Link to={albumURL}>
                             {albumName}
-                        </a>
+                        </Link>
                     </h5>
                     </div>
                 </div>
