@@ -36,8 +36,11 @@ function ArtistPage() {
     useEffect(() => {
         AxiosArtistAlbums(artistId);
     }, [artistId, AxiosArtistAlbums,albumsPage]);                // đổi id thì tải lại   
-
-    // console.log("albumsArtist:",albumsArtist);
+    /* 
+        - Ở đây: albumsPage để phục vụ cho tính năng PaginationAlbum.
+        - Tại PaginationAlbum, việc click vào pagi nào đó sẽ thay đổi thực hiện tính năng setAlbumsPage để thay đổi albumsPage.
+        - Khi albumsPage thay đổi thì tại đây sẽ load lại dữ liệu mới, kèm với `limit` và `offset` mới tương ứng với albumPage.
+     */
 
     if(artistError !== null){
 
