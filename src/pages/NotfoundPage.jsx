@@ -3,6 +3,12 @@ import { useState } from 'react'
 function NotfoundPage(props) {
     let message = '';
     message = props.message ? props.message : '';
+
+    // const setBreadcrumb = Store((s) => s.setBreadcrumb);
+    // useEffect(() => {
+    //     setBreadcrumb([{ label: 'Home', to: '/' }, { label: 'Không tìm thấy trang' }]);
+    // }, [setBreadcrumb]);
+
     return (
         <>
             <section className="page-section">

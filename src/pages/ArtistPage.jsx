@@ -28,10 +28,16 @@ function ArtistPage() {
     const AxiosArtist           = Store((s) => s.AxiosArtist);
     const AxiosArtistAlbums     = Store((s) => s.AxiosArtistAlbums);
 
+    const setAlbumsPage = Store((s) => s.setAlbumsPage);
+
     /* Lấy thông tin nghệ sĩ với axios */
     useEffect(() => {
         AxiosArtist(artistId);
-    }, [artistId, AxiosArtist]);                // đổi id thì tải lại    
+        setAlbumsPage(1);
+    }, [artistId, AxiosArtist, setAlbumsPage]);
+    // useEffect(() => {
+    //     AxiosArtist(artistId);
+    // }, [artistId, AxiosArtist]);                // đổi id thì tải lại    
 
     useEffect(() => {
         AxiosArtistAlbums(artistId);
@@ -45,15 +51,26 @@ function ArtistPage() {
     const setBreadcrumb = Store((s) => s.setBreadcrumb);
 
     useEffect(() => {
-
-        if(artistStore !== null){
-            setBreadcrumb([
-                { label: 'Home', to: '/' },
-                { label: artistStore?.name ?? 'Đang tải...' },
-            ]);
+        if (artistError === "404") {
+            setBreadcrumb([{ label: 'Home', to: '/' }, { label: 'Không tìm thấy nghệ sĩ' }]);
+            return;
         }
+        setBreadcrumb([
+            { label: 'Home', to: '/' },
+            { label: artistStore?.name ?? 'Đang tải...' },
+        ]);
+    }, [artistStore, artistError, setBreadcrumb]);
+
+    // useEffect(() => {
+
+    //     if(artistStore !== null){
+    //         setBreadcrumb([
+    //             { label: 'Home', to: '/' },
+    //             { label: artistStore?.name ?? 'Đang tải...' },
+    //         ]);
+    //     }
         
-    }, [artistStore, setBreadcrumb]);
+    // }, [artistStore, setBreadcrumb]);
 
     if(artistError !== null){
 

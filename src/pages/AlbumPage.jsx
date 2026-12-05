@@ -5,6 +5,8 @@ import { useEffect  } from 'react'
 import { useParams } from "react-router-dom";
 import Store from '../store/Store';
 
+import NotfoundPage from './NotfoundPage';
+
 function AlbumPage() {
 
     const { albumId }           = useParams();           // "1" khi vào /artist/1
@@ -20,17 +22,35 @@ function AlbumPage() {
         fetchAlbum(albumId);
     }, [albumId, fetchAlbum]);                // đổi id thì tải lại
 
+    // useEffect(() => {
+    //     if (!albumStore) {
+    //         setBreadcrumb([{ label: 'Home', to: '/' }, { label: 'Đang tải...' }]);
+    //         return;
+    //     }
+    //     setBreadcrumb([
+    //         { label: 'Home', to: '/' },
+    //         { label: albumStore.artist?.name ?? 'Nghệ sĩ', to: albumStore.artist?.id ? `/artist/${albumStore.artist.id}` : undefined},
+    //         { label: albumStore.name },
+    //     ]);
+    // }, [albumStore, setBreadcrumb]);
+
     useEffect(() => {
+        if (albumError === "Lỗi 404") {
+            setBreadcrumb([
+                { label: 'Home', to: '/' }, 
+                { label: 'Không tìm thấy album' }]);
+            return;
+        }
         if (!albumStore) {
             setBreadcrumb([{ label: 'Home', to: '/' }, { label: 'Đang tải...' }]);
             return;
         }
         setBreadcrumb([
             { label: 'Home', to: '/' },
-            { label: albumStore.artist.name, to: `/artist/${albumStore.artist.id}` },
+            { label: albumStore.artist?.name ?? 'Nghệ sĩ', to: albumStore.artist?.id ? `/artist/${albumStore.artist.id}` : undefined },
             { label: albumStore.name },
         ]);
-    }, [albumStore, setBreadcrumb]);
+    }, [albumStore, albumError, setBreadcrumb]);
 
     let album = [];
     if (albumStore === null || albumStore === undefined) {
@@ -39,7 +59,18 @@ function AlbumPage() {
         album = albumStore;
     }
 
-    // console.log("album:",album);
+    if(albumError !== null){
+
+        if(albumError === "Lỗi 404"){
+            let message = "Album không tồn tại";
+            return (
+                        <>  
+                            <NotfoundPage message={message}/>
+                        </>
+                    )
+        }
+
+    }
 
     let albumThumb = '';
     albumThumb     = (album.thumb) ? album.thumb : '';
@@ -71,6 +102,8 @@ function AlbumPage() {
                         </div>);
         }
     }
+
+
 
     // if(albumLoadComplete == false){
     //     return (  
