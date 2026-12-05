@@ -41,6 +41,9 @@ const defaultState = {
     page: 1,
     limit: 4,
 
+    /* Breadcrumb */
+    breadcrumb: [{ label: 'Home', to: '/' }],
+
 };
 
 const Store = create((set, get) => ({
@@ -59,6 +62,7 @@ const Store = create((set, get) => ({
 
     setAlbumsPage: (value) => set({ albumsPage: value }),
     
+    setBreadcrumb: (items) => set({ breadcrumb: items }),
 
     // Action AxiosStore: chuyển toàn bộ logic gọi API từ useTasks.jsx vào đây
     AxiosStore: async () => {
@@ -191,7 +195,6 @@ const Store = create((set, get) => ({
             if (!res.ok) throw new Error(`Lỗi ${res.status}`);
 
             const json = await res.json();
-
             set({ album: json.data ?? json });
             set({ tracks: json.data.tracks ?? json });
             set({ loadingComplete:true});

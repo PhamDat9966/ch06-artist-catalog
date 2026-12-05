@@ -41,6 +41,19 @@ function ArtistPage() {
         - Tại PaginationAlbum, việc click vào pagi nào đó sẽ thay đổi thực hiện tính năng setAlbumsPage để thay đổi albumsPage.
         - Khi albumsPage thay đổi thì tại đây sẽ load lại dữ liệu mới, kèm với `limit` và `offset` mới tương ứng với albumPage.
      */
+ 
+    const setBreadcrumb = Store((s) => s.setBreadcrumb);
+
+    useEffect(() => {
+
+        if(artistStore !== null){
+            setBreadcrumb([
+                { label: 'Home', to: '/' },
+                { label: artistStore?.name ?? 'Đang tải...' },
+            ]);
+        }
+        
+    }, [artistStore, setBreadcrumb]);
 
     if(artistError !== null){
 

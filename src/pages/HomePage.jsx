@@ -25,6 +25,11 @@ function HomePage() {
     //     Store.getState().AxiosStore();
     // }, [artistsPage, strSearchStore]);
 
+    const setBreadcrumb = Store((s) => s.setBreadcrumb);
+    useEffect(() => {
+        setBreadcrumb([{ label: 'Home', to: '/' }]);
+    }, [setBreadcrumb]);
+
     return (
         <>
             <div className="panel panel-info">

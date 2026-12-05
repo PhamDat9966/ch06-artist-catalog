@@ -1,4 +1,3 @@
-
 import AlbumThumb from '../components/AlbumPageChild/AlbumThumb'
 import Track from '../components/AlbumPageChild/Track'
 
@@ -15,9 +14,23 @@ function AlbumPage() {
     const loadingComplete       = Store((s) => s.loadingComplete);
     const fetchAlbum            = Store((s) => s.fetchAlbum);
 
+    const setBreadcrumb = Store((s) => s.setBreadcrumb);
+
     useEffect(() => {
         fetchAlbum(albumId);
     }, [albumId, fetchAlbum]);                // đổi id thì tải lại
+
+    useEffect(() => {
+        if (!albumStore) {
+            setBreadcrumb([{ label: 'Home', to: '/' }, { label: 'Đang tải...' }]);
+            return;
+        }
+        setBreadcrumb([
+            { label: 'Home', to: '/' },
+            { label: albumStore.artist.name, to: `/artist/${albumStore.artist.id}` },
+            { label: albumStore.name },
+        ]);
+    }, [albumStore, setBreadcrumb]);
 
     let album = [];
     if (albumStore === null || albumStore === undefined) {
@@ -68,6 +81,7 @@ function AlbumPage() {
     //         </>
     //     )
     // }
+
 
     return (
         <>

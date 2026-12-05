@@ -13,15 +13,14 @@ function App() {
 
     return (
         <>
+        <BrowserRouter>
             <div className="container">
                 {/* TITLE : START */}
                 <Header />
                 {/* TITLE : END */}
                 <div className="row">
                     <Breadcrumb />
-                    <BrowserRouter>
                         <AppRoutes />
-                    </BrowserRouter>
                     {/*
                     <div className="panel panel-info">
                         <Search />
@@ -36,7 +35,7 @@ function App() {
                     */}
                 </div>
             </div>
-
+        </BrowserRouter>
         </>
     )
 }
